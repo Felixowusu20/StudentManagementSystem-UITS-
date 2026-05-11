@@ -1,0 +1,84 @@
+@baseUrl = https://localhost:7001
+@token = paste-token-here
+@studentId = 1
+@userId = paste-user-id-here
+
+###
+# Register (v1.0)
+POST {{baseUrl}}/api/v1.0/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "Felix",
+  "lastName": "Owusu",
+  "email": "felix@example.com",
+  "password": "Passw0rd!"
+}
+
+###
+# Login (v1.0)
+POST {{baseUrl}}/api/v1.0/auth/login
+Content-Type: application/json
+
+{
+  "email": "felix@example.com",
+  "password": "Passw0rd!"
+}
+
+###
+# Get all students (v1.0)
+GET {{baseUrl}}/api/v1.0/students
+Authorization: Bearer {{token}}
+
+###
+# Get student by id (v1.0)
+GET {{baseUrl}}/api/v1.0/students/{{studentId}}
+Authorization: Bearer {{token}}
+
+###
+# Create student (v1.0) as x-www-form-urlencoded
+POST {{baseUrl}}/api/v1.0/students
+Authorization: Bearer {{token}}
+Content-Type: application/x-www-form-urlencoded
+
+firstName=Felix&
+lastName=Owusu&
+phone=0200000000&
+genderId=1&
+collegeId=1&
+programmeId=1&
+departmentId=1&
+facultyId=1&
+levelId=1&
+userId={{userId}}
+
+###
+# Patch student (v1.0) as x-www-form-urlencoded
+PATCH {{baseUrl}}/api/v1.0/students/{{studentId}}
+Authorization: Bearer {{token}}
+Content-Type: application/x-www-form-urlencoded
+
+phone=0244444444
+
+###
+# Full update (v1.1 only) as x-www-form-urlencoded
+PUT {{baseUrl}}/api/v1.1/students/{{studentId}}
+Authorization: Bearer {{token}}
+Content-Type: application/x-www-form-urlencoded
+
+firstName=Felix&
+lastName=Owusu&
+phone=0200000000&
+genderId=1&
+collegeId=1&
+programmeId=1&
+departmentId=1&
+facultyId=1&
+levelId=1&
+userId={{userId}}
+
+###
+# Delete student (v1.0)
+DELETE {{baseUrl}}/api/v1.0/students/{{studentId}}
+Authorization: Bearer {{token}}
+
